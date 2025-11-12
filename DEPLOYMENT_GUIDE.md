@@ -13,7 +13,7 @@ This guide covers deploying the Campus Market MERN application to production:
 ### Step 1: Prepare Backend for Deployment
 
 #### 1.1 Update `server/.env` for Production
-Ensure your `.env` file has all required variables (they're already there):
+Ensure your `.env` file has all required variables. Copy from your local `.env` file:
 
 ```properties
 # MongoDB Atlas Connection (Production)
@@ -27,7 +27,7 @@ GOOGLE_CLIENT_ID=your_google_client_id_here
 GOOGLE_CLIENT_SECRET=your_google_client_secret_here
 
 # Cloudinary Configuration
-CLOUDINARY_NAME=dvdb8v5vs
+CLOUDINARY_NAME=your_cloudinary_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_secret
 
@@ -38,6 +38,8 @@ FRONTEND_URL=https://your-frontend-url.vercel.app
 NODE_ENV=production
 PORT=10000
 ```
+
+**⚠️ Important**: Store these credentials securely in Render's environment variable settings, NOT in git.
 
 #### 1.2 Create `.gitignore` for Backend
 ```bash
@@ -104,9 +106,9 @@ app.use(
    - **Start Command**: `cd server && npm start`
 
 5. **Environment Variables** (in Render dashboard):
-   Add the following:
+   Add the following (copy from your local `.env` file):
    ```
-   MONGODB_URI=mongodb+srv://YOUR_USERNAME:YOUR_PASSWORD@YOUR_CLUSTER
+   MONGODB_URI=your_mongodb_uri_here
    
    JWT_SECRET=your_jwt_secret_key_here
    
@@ -114,16 +116,18 @@ app.use(
    
    GOOGLE_CLIENT_SECRET=your_google_client_secret_here
    
-   CLOUDINARY_NAME=dvdb8v5vs
+   CLOUDINARY_NAME=your_cloudinary_name
    
-   CLOUDINARY_API_KEY=your_key_here
+   CLOUDINARY_API_KEY=your_cloudinary_api_key
    
-   CLOUDINARY_API_SECRET=your_secret_here
+   CLOUDINARY_API_SECRET=your_cloudinary_secret
    
    NODE_ENV=production
    
    FRONTEND_URL=https://your-vercel-frontend-url.vercel.app
    ```
+
+   **⚠️ Security**: Never commit secrets to git. Always add them in the platform's environment variable settings.
 
 6. **Deploy**: Click "Create Web Service"
    - Render will build and deploy automatically
@@ -144,7 +148,7 @@ app.use(
 Create a new file: `client/.env.production`
 
 ```properties
-VITE_API_URL=https://campus-market-api.onrender.com/api
+VITE_API_URL=https://YOUR-RENDER-BACKEND-URL.onrender.com/api
 VITE_GOOGLE_CLIENT_ID=your_google_client_id_here
 ```
 
@@ -202,7 +206,7 @@ dist/
 4. **Environment Variables**:
    Add in Vercel dashboard:
    ```
-   VITE_API_URL=https://campus-market-api.onrender.com/api
+   VITE_API_URL=https://YOUR-RENDER-BACKEND-URL.onrender.com/api
    VITE_GOOGLE_CLIENT_ID=your_google_client_id_here
    ```
 
